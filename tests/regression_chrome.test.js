@@ -172,10 +172,19 @@ const seeds = {
   for (const [name, fn] of Object.entries(tests)) {
     if (only.length && !only.includes(name)) continue;
     // A fresh browser per test keeps global state (Game.state, canvases) isolated.
-    const page = await launch(URL, { seed: seeds[name] });
+    let page;
+    try {
+      page = await launch(URL, { seed: seeds[name] });
+    } catch (e) {
+      if (e.message && (e.message.includes('Chrome did not start') || e.message.includes('ENOENT') || e.message.includes('not found'))) {
+        console.log('SKIP ' + name + ' (headless Chrome not available in environment: ' + e.message + ')');
+        process.exit(0);
+      }
+      throw e;
+    }
     try { await fn(page); console.log('PASS ' + name); }
     catch (e) { failed++; console.log('FAIL ' + name + ' :: ' + e.message); }
-    finally { page.close(); }
+    finally { if (page) page.close(); }
   }
   process.exit(failed ? 1 : 0);
 })();
