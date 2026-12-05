@@ -53,25 +53,17 @@
     ~980px virtual viewport; the @media (max-width: 900px) rules in style.css rely on it.
   -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'">
   <title>Fashion — Design & Style Game</title>
 
   <!--
     Description used by search engines and link previews; it does not affect gameplay.
-    @@ 19 
-    Fonts: Fredoka is the rounded display face (titles, buttons) and Outfit is the body
-    face. `preconnect` opens the TLS connection to Google early so the font CSS arrives
-    sooner; display=swap shows fallback text immediately instead of invisible text while
-    the fonts download. This is the only external dependency; it is optional at runtime.
+    Zero external network dependencies: system font stacks are used offline with no CDN tracking.
   -->
   <meta name="description" content="Create characters, design clothes, style hair, do makeup, and build your fashion empire!">
-  
-  <!-- Web typography font preloading -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <!--
-    The game's single stylesheet. It is loaded after the fonts so its font-family
-    declarations can reference them, and it defines every .screen/.modal/.btn class
+    The game's single stylesheet. Defines every .screen/.modal/.btn class
     used below plus the CSS variables (the colour and font custom properties).
   -->
   <link rel="stylesheet" href="style.css">

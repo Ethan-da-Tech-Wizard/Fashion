@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Syntax, AppSec & Browser Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check JavaScript syntax
+        run: |
+          for f in js/*.js tests/*.js; do
+            node --check "$f"
+          done
+
+      - name: Verify offline CSP & zero external font CDNs
+        run: |
+          grep -q 'http-equiv="Content-Security-Policy"' index.html
+          ! grep -Eqi 'fonts\.googleapis\.com|fonts\.gstatic\.com' index.html style.css
+
+      - name: Run headless Chrome regression tests
+        run: |
+          CHROME_BIN="$(command -v google-chrome || command -v chromium-browser || command -v chromium || true)"
+          if [ -n "$CHROME_BIN" ]; then
+            CHROME="$CHROME_BIN" node tests/regression_chrome.test.js
+          else
+            echo "Chrome binary not found; skipping browser regression tests"
+          fi

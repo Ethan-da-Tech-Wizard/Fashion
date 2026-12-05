@@ -1,11 +1,17 @@
 # Fashion City
 
+[![CI](https://github.com/Ethan-da-Tech-Wizard/Fashion/actions/workflows/ci.yml/badge.svg)](https://github.com/Ethan-da-Tech-Wizard/Fashion/actions/workflows/ci.yml)
+
 A browser dress-up game with clothing, hair, makeup, and progression, built without a package toolchain.
 
 **Status:** Browser-game prototype  
 **Built with:** HTML, CSS, JavaScript
 
-[Project guide](docs/PROJECT_GUIDE.md) · [Every file explained](docs/FILE_GUIDE.md) · [Licenses and dependencies](docs/LICENSE_REVIEW.md)
+[Project guide](docs/PROJECT_GUIDE.md) · [Every file explained](docs/FILE_GUIDE.md) · [Licenses and dependencies](docs/LICENSE_REVIEW.md) · [Security policy](SECURITY.md)
+
+## Live Gameplay Screenshot
+
+![Fashion City live gameplay screenshot](assets/live-gameplay-screenshot.png)
 
 ## Start here
 

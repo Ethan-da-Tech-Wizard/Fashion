@@ -94,10 +94,10 @@
   --radius-xl: 36px;
 
   /*
-   * Fonts: Fredoka for headings and buttons, Outfit for body text, each with a generic fallback in case the web fonts do not load.
+   * System font stacks for offline, zero-tracking rendering.
    */
-  --font-display: 'Fredoka', sans-serif;
-  --font-body: 'Outfit', sans-serif;
+  --font-display: ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 
   /*
    * The standard animation curve (0.25 s on a cubic-bezier(.4, 0, .2, 1) curve) used by hover effects on almost every control.
