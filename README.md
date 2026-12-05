@@ -11,7 +11,7 @@ A browser dress-up game with clothing, hair, makeup, and progression, built with
 
 ## Live Gameplay Screenshot
 
-![Fashion City live gameplay screenshot](assets/live-gameplay-screenshot.png)
+![Fashion City live gameplay screenshot](assets/live-app-screenshot.png)
 
 ## Start here
 

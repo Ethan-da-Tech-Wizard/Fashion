@@ -462,14 +462,15 @@ const Books = {
     // A small rounded panel summarising the roll.
     info.style.cssText = 'padding:12px;background:rgba(255,255,255,0.05);border-radius:8px;margin-top:8px;';
 
-    // Summary of the rolled book. The values inserted come from the game's own constant lists, not from user input, so they are safe to put in HTML.
+    const safeCover = /^#[0-9a-fA-F]{3,8}$/.test(this.bookColor) ? this.bookColor : '#ffffff';
+    const safeAccent = /^#[0-9a-fA-F]{3,8}$/.test(this.bookAccentColor) ? this.bookAccentColor : '#ffd700';
     info.innerHTML = `
-      <div style="font-size:13px;margin-bottom:6px;"><strong>Genre:</strong> ${this.bookGenre}</div>
-      <div style="font-size:13px;margin-bottom:6px;"><strong>Title:</strong> ${this.bookTitle}</div>
+      <div style="font-size:13px;margin-bottom:6px;"><strong>Genre:</strong> ${U.escapeHtml(this.bookGenre)}</div>
+      <div style="font-size:13px;margin-bottom:6px;"><strong>Title:</strong> ${U.escapeHtml(this.bookTitle)}</div>
       <div style="display:flex;gap:6px;align-items:center;margin-top:8px;">
-        <div style="width:24px;height:24px;border-radius:4px;background:${this.bookColor};"></div>
+        <div style="width:24px;height:24px;border-radius:4px;background:${safeCover};"></div>
         <span style="font-size:11px;color:var(--text-muted)">Cover</span>
-        <div style="width:24px;height:24px;border-radius:4px;background:${this.bookAccentColor};"></div>
+        <div style="width:24px;height:24px;border-radius:4px;background:${safeAccent};"></div>
         <span style="font-size:11px;color:var(--text-muted)">Accent</span>
       </div>
     `;
